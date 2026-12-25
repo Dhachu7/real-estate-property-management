@@ -136,6 +136,11 @@
         <name>Group</name>
     </types>
 
+    <types>
+        <members>RealEstateLogo</members>
+        <name>ContentAsset</name>
+    </types>
+
     <version>62.0</version>
 
 </Package>
