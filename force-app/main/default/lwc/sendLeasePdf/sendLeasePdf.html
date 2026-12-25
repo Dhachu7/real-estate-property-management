@@ -1,0 +1,19 @@
+<template>
+    <lightning-quick-action-panel header="Send PDF to Tenant">
+        <div lwc:if={error} role="alert" class="slds-text-color_error">{error}</div>
+        <template lwc:elseif={lease}>
+            <p class="slds-text-heading_small">{lease.number} · {lease.property}</p>
+            <p class="slds-m-top_small">Send <strong>{lease.number}.pdf</strong> to {lease.tenant}?</p>
+            <p class="slds-text-heading_small">{lease.email}</p>
+            <p class="slds-m-top_small">The attachment includes the rent, lease dates and full terms.</p>
+        </template>
+        <div lwc:if={busy} class="slds-is-relative slds-p-around_large">
+            <lightning-spinner alternative-text="Processing lease PDF" size="small"></lightning-spinner>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={close} disabled={sending}></lightning-button>
+            <lightning-button class="slds-m-left_small" label="Send Email" variant="brand"
+                onclick={send} disabled={disabled}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

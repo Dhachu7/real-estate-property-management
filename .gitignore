@@ -1,0 +1,10 @@
+.sf/
+.sfdx/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+/Real_Estate_Property_Management_Dhatchayini.zip

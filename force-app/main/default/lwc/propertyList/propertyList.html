@@ -1,0 +1,332 @@
+<template>
+
+    <lightning-card
+        title="Property Management"
+        icon-name="standard:household">
+
+        <template lwc:if={canCreateProperty}>
+            <template lwc:if={showCreate}>
+            </template>
+            <template lwc:else>
+                <lightning-button
+                    slot="actions"
+                    label="New Property"
+                    icon-name="utility:add"
+                    variant="brand"
+                    onclick={handleNewProperty}
+                    disabled={isBusy}>
+                </lightning-button>
+            </template>
+        </template>
+
+        <div class="slds-p-around_medium">
+
+            <!-- New Property Form -->
+
+            <template lwc:if={showCreate}>
+
+                <c-property-create
+                    oncancel={handleCreateCancel}
+                    onsaved={handlePropertySaved}>
+                </c-property-create>
+
+            </template>
+
+            <template lwc:else>
+
+                <!-- Loading Spinner -->
+
+                <template lwc:if={isBusy}>
+
+                    <lightning-spinner
+                        alternative-text="Please wait"
+                        size="medium">
+                    </lightning-spinner>
+
+                </template>
+
+                <!-- Filters -->
+
+                <div class="slds-box slds-m-bottom_medium">
+
+                    <div class="slds-grid slds-wrap slds-gutters">
+
+                        <!-- Minimum Rent -->
+
+                        <div class="slds-col slds-size_1-of-1
+                            slds-medium-size_1-of-2
+                            slds-large-size_1-of-4">
+
+                            <lightning-input
+                                type="number"
+                                name="minRent"
+                                label="Minimum Rent"
+                                value={minRent}
+                                min="0"
+                                step="0.01"
+                                onchange={handleFilterChange}
+                                disabled={isBusy}>
+                            </lightning-input>
+
+                        </div>
+
+                        <!-- Maximum Rent -->
+
+                        <div class="slds-col slds-size_1-of-1
+                            slds-medium-size_1-of-2
+                            slds-large-size_1-of-4">
+
+                            <lightning-input
+                                type="number"
+                                name="maxRent"
+                                label="Maximum Rent"
+                                value={maxRent}
+                                min="0"
+                                step="0.01"
+                                onchange={handleFilterChange}
+                                disabled={isBusy}>
+                            </lightning-input>
+
+                        </div>
+
+                        <!-- Availability Status -->
+
+                        <div class="slds-col slds-size_1-of-1
+                            slds-medium-size_1-of-2
+                            slds-large-size_1-of-4">
+
+                            <lightning-combobox
+                                name="availability"
+                                label="Availability Status"
+                                value={availability}
+                                options={availabilityOptions}
+                                onchange={handleFilterChange}
+                                disabled={isBusy}>
+                            </lightning-combobox>
+
+                        </div>
+
+                        <!-- Furnishing Status -->
+
+                        <div class="slds-col slds-size_1-of-1
+                            slds-medium-size_1-of-2
+                            slds-large-size_1-of-4">
+
+                            <lightning-combobox
+                                name="furnishing"
+                                label="Furnishing Status"
+                                value={furnishing}
+                                options={furnishingOptions}
+                                onchange={handleFilterChange}
+                                disabled={isBusy}>
+                            </lightning-combobox>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Nearby Distance Filter -->
+
+                    <div class="slds-grid slds-wrap
+                        slds-gutters slds-m-top_medium">
+
+                        <div class="slds-col slds-size_1-of-1
+                            slds-medium-size_1-of-2
+                            slds-large-size_1-of-4">
+
+                            <lightning-input
+                                type="number"
+                                name="distanceKm"
+                                label="Nearby Distance (km)"
+                                placeholder="Enter distance"
+                                value={distanceKm}
+                                min="0.01"
+                                step="0.01"
+                                onchange={handleFilterChange}
+                                disabled={isBusy}>
+                            </lightning-input>
+
+                        </div>
+
+                        <!-- Current Location Button -->
+
+                        <div class="slds-col slds-size_1-of-1
+                            slds-medium-size_1-of-2">
+
+                            <div class="slds-form-element">
+
+                                <label class="slds-form-element__label">
+                                    Current Location
+                                </label>
+
+                                <div class="slds-form-element__control">
+
+                                    <lightning-button
+                                        label="Use My Location"
+                                        icon-name="utility:location"
+                                        onclick={handleUseLocation}
+                                        disabled={isBusy}>
+                                    </lightning-button>
+
+                                </div>
+
+                            </div>
+
+                            <template lwc:if={hasLocation}>
+
+                                <div class="slds-text-color_success
+                                    slds-m-top_x-small">
+
+                                    <lightning-icon
+                                        icon-name="utility:success"
+                                        size="xx-small"
+                                        variant="success">
+                                    </lightning-icon>
+
+                                    Current location detected
+
+                                </div>
+
+                            </template>
+
+                            <template lwc:if={isLocating}>
+
+                                <p class="slds-m-top_x-small">
+                                    Detecting your location...
+                                </p>
+
+                            </template>
+
+                        </div>
+
+                    </div>
+
+                    <template lwc:if={locationError}>
+
+                        <p class="slds-text-color_error
+                            slds-m-top_small"
+                            role="alert">
+
+                            {locationError}
+
+                        </p>
+
+                    </template>
+
+                    <!-- Filter Buttons -->
+
+                    <div class="slds-grid
+                        slds-grid_align-end
+                        slds-m-top_medium">
+
+                        <lightning-button
+                            label="Reset Filters"
+                            onclick={handleResetFilters}
+                            disabled={isBusy}
+                            class="slds-m-right_small">
+                        </lightning-button>
+
+                        <lightning-button
+                            label="Apply Filters"
+                            variant="brand"
+                            icon-name="utility:filterList"
+                            onclick={handleApplyFilters}
+                            disabled={isBusy}>
+                        </lightning-button>
+
+                    </div>
+
+                </div>
+
+                <!-- Error Message -->
+
+                <template lwc:if={error}>
+
+                    <div class="slds-notify
+                        slds-notify_alert
+                        slds-alert_error
+                        slds-m-bottom_medium"
+                        role="alert">
+
+                        {error}
+
+                    </div>
+
+                </template>
+
+                <!-- Property Records -->
+
+                <template lwc:if={hasProperties}>
+
+                    <lightning-datatable
+                        key-field="Id"
+                        data={properties}
+                        columns={columns}
+                        hide-checkbox-column
+                        onrowaction={handleRowAction}>
+                    </lightning-datatable>
+
+                </template>
+
+                <template lwc:else>
+
+                    <template lwc:if={isLoading}>
+                    </template>
+
+                    <template lwc:else>
+
+                        <div class="slds-box
+                            slds-text-align_center
+                            slds-p-around_large">
+
+                            <lightning-icon
+                                icon-name="utility:search"
+                                size="medium">
+                            </lightning-icon>
+
+                            <p class="slds-m-top_small">
+                                No matching properties found.
+                            </p>
+
+                        </div>
+
+                    </template>
+
+                </template>
+
+                <!-- Pagination -->
+
+                <div class="slds-grid
+                    slds-grid_align-spread
+                    slds-grid_vertical-align-center
+                    slds-m-top_medium">
+
+                    <lightning-button
+                        label="Previous"
+                        icon-name="utility:chevronleft"
+                        onclick={handlePrevious}
+                        disabled={isPreviousDisabled}>
+                    </lightning-button>
+
+                    <span>
+                        Page {pageNumber} |
+                        Records: {recordCount}
+                    </span>
+
+                    <lightning-button
+                        label="Next"
+                        icon-name="utility:chevronright"
+                        icon-position="right"
+                        onclick={handleNext}
+                        disabled={isNextDisabled}>
+                    </lightning-button>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>

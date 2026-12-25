@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <types>
+        <members>PropertyListController</members>
+        <members>PropertyListControllerTest</members>
+        <members>PropertyNearbyControllerTest</members>
+        <members>PropertyCreationService</members>
+        <members>PropertyCreationServiceTest</members>
+        <members>PropertyGeocodingService</members>
+        <members>PropertyGeocodingServiceTest</members>
+        <members>LeasePdfEmailService</members>
+        <members>LeasePdfEmailServiceTest</members>
+        <members>MaintenanceVendorAssignment</members>
+        <members>MaintenanceVendorAssignmentTest</members>
+        <name>ApexClass</name>
+    </types>
+
+    <types>
+        <members>PropertyTrigger</members>
+        <members>MaintenanceRequestTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+
+    <types>
+        <members>propertyNewOverride</members>
+        <name>AuraDefinitionBundle</name>
+    </types>
+
+    <types>
+        <members>leasePdf</members>
+        <members>leasePdfBuilder</members>
+        <members>leasePdfDownload</members>
+        <members>propertyList</members>
+        <members>propertyCreate</members>
+        <members>propertyLocationMap</members>
+        <members>sendLeasePdf</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <types>
+        <members>Real_Estate_Management</members>
+        <name>CustomApplication</name>
+    </types>
+
+    <types>
+        <members>Property__c</members>
+        <members>Tenant__c</members>
+        <members>Lease_Agreement__c</members>
+        <members>Vendor__c</members>
+        <members>Maintenance_Request__c</members>
+        <name>CustomObject</name>
+    </types>
+
+    <types>
+        <members>Property__c</members>
+        <members>Tenant__c</members>
+        <members>Lease_Agreement__c</members>
+        <members>Vendor__c</members>
+        <members>Maintenance_Request__c</members>
+        <members>Property_Management</members>
+        <name>CustomTab</name>
+    </types>
+
+    <types>
+        <members>Real_Estate_Manager</members>
+        <members>Real_Estate_Viewer</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <types>
+        <members>Property__c-Property Layout</members>
+        <members>Tenant__c-Tenant Layout</members>
+        <members>Lease_Agreement__c-Lease Agreement Layout</members>
+        <members>Vendor__c-Vendor Layout</members>
+        <members>Maintenance_Request__c-Maintenance Request Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <types>
+        <members>Property__c.Property_Management</members>
+        <name>WebLink</name>
+    </types>
+
+    <types>
+        <members>Geoapify_Geocoding</members>
+        <name>NamedCredential</name>
+    </types>
+
+    <types>
+        <members>Geoapify_External</members>
+        <name>ExternalCredential</name>
+    </types>
+
+    <types>
+        <members>Create_Lease_Task_on_Tenant_Assignment</members>
+        <members>Lease_Expiry_One_Month_Reminder</members>
+        <members>Lease_Expiry_One_Day_Reminder</members>
+        <name>Flow</name>
+    </types>
+
+    <types>
+        <members>Lease_Agreement__c.Download_PDF</members>
+        <members>Lease_Agreement__c.Send_PDF_to_Tenant</members>
+        <name>QuickAction</name>
+    </types>
+
+    <types>
+        <members>jsPdfLibrary</members>
+        <name>StaticResource</name>
+    </types>
+
+    <types>
+        <members>Real_Estate_Reports</members>
+        <members>Real_Estate_Reports/Lease_Expirations</members>
+        <members>Real_Estate_Reports/Maintenance_Status</members>
+        <members>Real_Estate_Reports/Property_Occupancy</members>
+        <name>Report</name>
+    </types>
+
+    <types>
+        <members>Real_Estate_Dashboards</members>
+        <members>Real_Estate_Dashboards/Real_Estate_Overview</members>
+        <name>Dashboard</name>
+    </types>
+
+    <types>
+        <members>Property_Record_Page</members>
+        <members>Real_Estate_Home</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <types>
+        <members>Real_Estate_Reporting</members>
+        <name>Group</name>
+    </types>
+
+    <version>62.0</version>
+
+</Package>

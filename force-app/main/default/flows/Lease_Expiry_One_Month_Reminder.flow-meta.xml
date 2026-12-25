@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <actionCalls>
+        <name>Email_Tenant</name>
+        <label>Email Tenant</label>
+        <locationX>40</locationX>
+        <locationY>410</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value><elementReference>$Record.Tenant__r.Email__c</elementReference></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value><elementReference>SubjectLine</elementReference></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value><elementReference>ReminderBody</elementReference></value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <decisions>
+        <name>Check_Email</name>
+        <label>Does the tenant have an email address?</label>
+        <locationX>180</locationX>
+        <locationY>240</locationY>
+        <defaultConnectorLabel>Skip missing email</defaultConnectorLabel>
+        <rules>
+            <name>Email_Available</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Tenant__r.Email__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>false</booleanValue></rightValue>
+            </conditions>
+            <connector><targetReference>Email_Tenant</targetReference></connector>
+            <label>Email available</label>
+        </rules>
+    </decisions>
+    <description>Daily at 09:00 Asia/Kolkata. Notify the tenant one calendar month before the lease ends.</description>
+    <interviewLabel>Lease expiry reminder {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lease Expiry One Month Reminder</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>180</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Check_Email</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Month_Reminder_Due__c</field>
+            <operator>EqualTo</operator>
+            <value><booleanValue>true</booleanValue></value>
+        </filters>
+        <object>Lease_Agreement__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-25</startDate>
+            <startTime>09:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>SubjectLine</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Lease {!$Record.Name} expires in one month</text>
+    </textTemplates>
+    <textTemplates>
+        <name>ReminderBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hello {!$Record.Tenant__r.Name},
+
+Your lease {!$Record.Name} for {!$Record.Property__r.Name} ends on {!$Record.End_Date__c}. Please contact property management to discuss renewal or arrange your move-out.
+
+Thank you,
+Property Management</text>
+    </textTemplates>
+</Flow>

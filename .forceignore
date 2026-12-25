@@ -1,0 +1,5 @@
+.git/**
+**/.DS_Store
+**/jsconfig.json
+**/.eslintrc.json
+**/__tests__/**

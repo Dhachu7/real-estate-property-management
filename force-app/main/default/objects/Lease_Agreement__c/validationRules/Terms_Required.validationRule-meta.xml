@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Terms_Required</fullName>
+    <active>true</active>
+    <description>Enter the lease terms.</description>
+    <errorConditionFormula>LEN(Terms__c) = 0</errorConditionFormula>
+    <errorDisplayField>Terms__c</errorDisplayField>
+    <errorMessage>Enter the lease terms.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,4 @@
+{
+    "xml.preferences.showSchemaDocumentationType": "none",
+    "salesforcedx-vscode-apex-testing.retrieve-test-code-coverage": true
+}

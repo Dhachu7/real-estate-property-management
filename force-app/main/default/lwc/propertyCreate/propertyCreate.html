@@ -1,0 +1,263 @@
+<template>
+
+    <lightning-card
+        title="New Property"
+        icon-name="standard:household">
+
+        <div class="slds-p-around_large">
+
+            <template lwc:if={isBusy}>
+
+                <lightning-spinner
+                    alternative-text="Processing"
+                    size="medium">
+                </lightning-spinner>
+
+            </template>
+
+            <lightning-record-edit-form
+                object-api-name="Property__c"
+                onsubmit={handleSubmit}>
+
+                <lightning-messages>
+                </lightning-messages>
+
+                <!-- Property Details -->
+
+                <div class="slds-grid slds-wrap slds-gutters">
+
+                    <!-- Left Column -->
+
+                    <div class="slds-col slds-size_1-of-1
+                        slds-medium-size_1-of-2">
+
+                        <lightning-input-field
+                            field-name="Name"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Address__c"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="City__c"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="State__c"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Postal_Code__c"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Country__c"
+                            required>
+                        </lightning-input-field>
+
+                    </div>
+
+                    <!-- Right Column -->
+
+                    <div class="slds-col slds-size_1-of-1
+                        slds-medium-size_1-of-2">
+
+                        <lightning-input-field
+                            field-name="Type__c"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Furnishing_Status__c">
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Status__c"
+                            value="Available"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Rent__c"
+                            required>
+                        </lightning-input-field>
+
+                        <lightning-input-field
+                            field-name="Description__c"
+                            required>
+                        </lightning-input-field>
+
+                    </div>
+
+                </div>
+
+                <!-- Property Images -->
+
+                <div class="slds-box slds-m-top_medium">
+
+                    <h2 class="slds-text-heading_small
+                        slds-m-bottom_medium">
+
+                        Property Images
+
+                    </h2>
+
+                    <lightning-input
+                        type="file"
+                        label="Select property images (required)"
+                        accept=".jpg,.jpeg,.png"
+                        multiple
+                        onchange={handleFileChange}
+                        disabled={isBusy}>
+                    </lightning-input>
+
+                    <p class="slds-text-color_weak
+                        slds-m-top_small">
+
+                        Select 1-5 JPG or PNG images.
+                        Maximum combined size: 1 MB.
+
+                    </p>
+
+                    <!-- Selected Files -->
+
+                    <template lwc:if={hasFiles}>
+
+                        <div class="slds-m-top_medium">
+
+                            <p class="slds-text-title_bold
+                                slds-m-bottom_small">
+
+                                Selected Images ({fileCount})
+
+                            </p>
+
+                            <template
+                                for:each={selectedFiles}
+                                for:item="file">
+
+                                <div
+                                    key={file.id}
+                                    class="slds-grid
+                                    slds-grid_vertical-align-center
+                                    slds-m-bottom_x-small">
+
+                                    <lightning-icon
+                                        icon-name="doctype:image"
+                                        size="small"
+                                        class="slds-m-right_small">
+                                    </lightning-icon>
+
+                                    <span>{file.name}</span>
+
+                                </div>
+
+                            </template>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+                <!-- Error Message -->
+
+                <template lwc:if={error}>
+
+                    <div class="slds-notify
+                        slds-notify_alert
+                        slds-alert_error
+                        slds-m-top_medium"
+                        role="alert">
+
+                        {error}
+
+                    </div>
+
+                </template>
+
+                <!-- Form Footer -->
+
+                <div class="slds-border_top
+                    slds-m-top_large
+                    slds-p-top_medium">
+
+                    <div class="slds-grid
+                        slds-wrap
+                        slds-gutters
+                        slds-grid_vertical-align-center">
+
+                        <!-- Geocoding Information -->
+
+                        <div class="slds-col
+                            slds-size_1-of-1
+                            slds-medium-size_2-of-3
+                            slds-p-vertical_x-small">
+
+                            <div class="slds-grid
+                                slds-grid_vertical-align-center">
+
+                                <lightning-icon
+                                    icon-name="utility:info"
+                                    size="x-small"
+                                    class="slds-m-right_x-small">
+                                </lightning-icon>
+
+                                <p class="slds-text-color_weak">
+
+                                    The property address will be sent
+                                    to Geoapify for location lookup.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Action Buttons -->
+
+                        <div class="slds-col
+                            slds-size_1-of-1
+                            slds-medium-size_1-of-3
+                            slds-p-vertical_x-small">
+
+                            <div class="slds-grid
+                                slds-grid_align-end">
+
+                                <lightning-button
+                                    label="Cancel"
+                                    variant="neutral"
+                                    type="button"
+                                    onclick={handleCancel}
+                                    disabled={isBusy}
+                                    class="slds-m-right_small">
+                                </lightning-button>
+
+                                <lightning-button
+                                    label="Save Property"
+                                    variant="brand"
+                                    type="submit"
+                                    disabled={isBusy}>
+                                </lightning-button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </lightning-record-edit-form>
+
+        </div>
+
+    </lightning-card>
+
+</template>

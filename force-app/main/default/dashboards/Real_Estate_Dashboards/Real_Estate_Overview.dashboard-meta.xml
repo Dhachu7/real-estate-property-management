@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dashboard xmlns="http://soap.sforce.com/2006/04/metadata">
+    <backgroundEndColor>#FFFFFF</backgroundEndColor>
+    <backgroundFadeDirection>Diagonal</backgroundFadeDirection>
+    <backgroundStartColor>#FFFFFF</backgroundStartColor>
+    <dashboardGridLayout>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <componentType>Donut</componentType>
+                <legendPosition>Bottom</legendPosition>
+                <report>Real_Estate_Reports/Property_Occupancy</report>
+                <showPercentage>true</showPercentage>
+                <showTotal>true</showTotal>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <title>Occupancy rate</title>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>7</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>6</colSpan>
+            <columnIndex>6</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+                <chartAxisRange>Auto</chartAxisRange>
+                <componentType>Bar</componentType>
+                <legendPosition>Bottom</legendPosition>
+                <report>Real_Estate_Reports/Maintenance_Status</report>
+                <showValues>true</showValues>
+                <sortBy>RowLabelAscending</sortBy>
+                <title>Maintenance requests by status</title>
+            </dashboardComponent>
+            <rowIndex>0</rowIndex>
+            <rowSpan>7</rowSpan>
+        </dashboardGridComponents>
+        <dashboardGridComponents>
+            <colSpan>12</colSpan>
+            <columnIndex>0</columnIndex>
+            <dashboardComponent>
+                <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
+                <componentType>Metric</componentType>
+                <footer>Open the report for lease numbers, end dates, properties and tenants.</footer>
+                <indicatorBreakpoint1>1</indicatorBreakpoint1>
+                <indicatorBreakpoint2>5</indicatorBreakpoint2>
+                <indicatorHighColor>#16334B</indicatorHighColor>
+                <indicatorLowColor>#16334B</indicatorLowColor>
+                <indicatorMiddleColor>#16334B</indicatorMiddleColor>
+                <report>Real_Estate_Reports/Lease_Expirations</report>
+                <title>Leases expiring in the next 30 days</title>
+            </dashboardComponent>
+            <rowIndex>7</rowIndex>
+            <rowSpan>4</rowSpan>
+        </dashboardGridComponents>
+        <numberOfColumns>12</numberOfColumns>
+        <rowHeight>36</rowHeight>
+    </dashboardGridLayout>
+    <dashboardType>LoggedInUser</dashboardType>
+    <description>Property occupancy, maintenance workload and upcoming lease expirations.</description>
+    <isGridLayout>true</isGridLayout>
+    <textColor>#16334B</textColor>
+    <title>Real Estate Overview</title>
+    <titleColor>#16334B</titleColor>
+    <titleSize>12</titleSize>
+</Dashboard>

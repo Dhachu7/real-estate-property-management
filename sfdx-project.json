@@ -1,0 +1,11 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "real-estate-management",
+  "namespace": "",
+  "sourceApiVersion": "62.0"
+}

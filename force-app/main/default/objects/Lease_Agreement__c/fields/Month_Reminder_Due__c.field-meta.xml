@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Month_Reminder_Due__c</fullName>
+    <description>Same day in the preceding month, capped at that month's last day.</description>
+    <formula>TODAY() = ADDMONTHS(DATE(YEAR(End_Date__c), MONTH(End_Date__c), 1), -1)
++ MIN(DAY(End_Date__c), DAY(DATE(YEAR(End_Date__c), MONTH(End_Date__c), 1) - 1)) - 1</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>One Month Reminder Due</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,20 @@
+<template>
+    <lightning-quick-action-panel header="Download lease agreement">
+        <div lwc:if={error} class="slds-text-color_error" role="alert">{error}</div>
+        <template lwc:elseif={lease}>
+            <p class="slds-text-heading_small">{lease.number} · {lease.property}</p>
+            <p class="slds-m-top_x-small">Tenant — {lease.tenant}</p>
+            <p class="slds-m-top_small">The PDF includes the lease dates, monthly rent and saved terms.</p>
+        </template>
+        <div lwc:else class="slds-is-relative slds-p-around_large">
+            <lightning-spinner alternative-text="Loading lease" size="small"></lightning-spinner>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Cancel" onclick={close}></lightning-button>
+            <c-lease-pdf-download lwc:if={lease} class="slds-m-left_small"
+                agreement-number={lease.number} disabled={disabled}
+                ondownloadrequest={download}>
+            </c-lease-pdf-download>
+        </div>
+    </lightning-quick-action-panel>
+</template>

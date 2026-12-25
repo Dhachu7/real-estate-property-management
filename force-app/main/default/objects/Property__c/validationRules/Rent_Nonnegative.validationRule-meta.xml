@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rent_Nonnegative</fullName>
+    <active>true</active>
+    <description>Rent cannot be negative.</description>
+    <errorConditionFormula>Rent__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Rent__c</errorDisplayField>
+    <errorMessage>Rent cannot be negative.</errorMessage>
+</ValidationRule>

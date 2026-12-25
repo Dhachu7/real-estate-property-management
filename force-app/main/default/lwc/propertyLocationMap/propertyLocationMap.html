@@ -1,0 +1,126 @@
+<template>
+    <lightning-card
+        title="Property Location"
+        icon-name="standard:location">
+
+        <template lwc:if={canGeocode}>
+
+            <lightning-button
+                slot="actions"
+                label="Geocode Address"
+                icon-name="utility:location"
+                onclick={handleGeocode}
+                disabled={isGeocoding}>
+            </lightning-button>
+
+        </template>
+
+        <div class="slds-p-around_medium">
+
+            <template lwc:if={isGeocoding}>
+                <lightning-spinner
+                    alternative-text="Geocoding property address">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:if={loadError}>
+                <div role="alert"
+                     class="slds-text-color_error">
+                    {loadError}
+                </div>
+            </template>
+
+            <template lwc:elseif={hasLocation}>
+
+                <lightning-map
+                    map-markers={mapMarkers}
+                    zoom-level="15"
+                    list-view="hidden">
+                </lightning-map>
+
+                <div class="slds-grid slds-gutters
+                            slds-m-top_medium">
+
+                    <div class="slds-col">
+
+                        <p class="slds-text-color_weak">
+                            Latitude
+                        </p>
+
+                        <lightning-formatted-number
+                            value={latitude}
+                            maximum-fraction-digits="6">
+                        </lightning-formatted-number>
+
+                    </div>
+
+                    <div class="slds-col">
+
+                        <p class="slds-text-color_weak">
+                            Longitude
+                        </p>
+
+                        <lightning-formatted-number
+                            value={longitude}
+                            maximum-fraction-digits="6">
+                        </lightning-formatted-number>
+
+                    </div>
+
+                </div>
+
+            </template>
+
+            <template lwc:elseif={isLoading}>
+
+                <lightning-spinner
+                    alternative-text="Loading location">
+                </lightning-spinner>
+
+            </template>
+
+            <template lwc:else>
+
+                <div class="slds-text-align_center
+                            slds-p-around_large">
+
+                    <lightning-icon
+                        icon-name="utility:location"
+                        size="large">
+                    </lightning-icon>
+
+                    <p class="slds-m-top_medium">
+                        Location is not available.
+                    </p>
+
+                    <p class="slds-text-color_weak">
+                        An authorized property manager can
+                        geocode the property address.
+                    </p>
+
+                </div>
+
+            </template>
+
+            <p class="slds-text-color_weak
+                      slds-text-body_small
+                      slds-m-top_medium">
+
+                Geocoding provided by
+                <a href="https://www.geoapify.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Geoapify
+                </a>
+                and
+                <a href="https://www.openstreetmap.org/copyright"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    OpenStreetMap contributors
+                </a>.
+
+            </p>
+
+        </div>
+    </lightning-card>
+</template>

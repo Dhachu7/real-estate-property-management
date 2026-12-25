@@ -1,0 +1,15 @@
+<aura:component
+    implements="lightning:actionOverride"
+    access="global">
+
+    <lightning:navigation aura:id="navService"/>
+
+    <div class="slds-m-around_medium">
+
+        <c:propertyCreate
+            oncancel="{!c.handleCancel}"
+            onsaved="{!c.handleSaved}"/>
+
+    </div>
+
+</aura:component>
