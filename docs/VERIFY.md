@@ -4,7 +4,7 @@ Use fictional data and controlled inboxes. Record outcomes separately for each t
 
 1. Open Home as an authorized user. Compare dashboard figures with the underlying reports.
 2. Confirm image-free property creation fails. Create with two images and verify Files, coordinates and map. Exercise price, status, furnishing, distance and pagination with over 25 records.
-3. Assign a tenant to two properties. Check one task and owner notification per assignment. Reassign one property. Confirm unrelated edits and clearing the lookup produce no new task or email.
+3. Assign a tenant to two Available properties and check that no tasks appear. Change each status to Occupied and check one task and owner notification per property. Reassign one property. Confirm unrelated edits and clearing the lookup produce no new task or email.
 4. Create a lease, verify date and rent validations, download the PDF and check its contents. Send to a controlled inbox and verify the attachment.
 5. Verify both reminder schedules and test each expiry window using controlled recipients.
 6. Create vendors and maintenance requests. Verify minimum active workload routing, including a manually selected busy vendor. Check history after editing status and vendor contact details.

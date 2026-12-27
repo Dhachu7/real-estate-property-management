@@ -5,14 +5,14 @@
         <name>Email_Property_Owner</name>
         <label>Send Email to Property Owner</label>
         <locationX>176</locationX>
-        <locationY>431</locationY>
+        <locationY>539</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>emailAddresses</name>
             <value>
-                <elementReference>$Record.Owner:User.Email</elementReference>
+                <elementReference>Get_Property_Owner.Email</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -29,8 +29,13 @@
         </inputParameters>
         <nameSegment>emailSimple</nameSegment>
     </actionCalls>
-    <description>Notify the property owner when a tenant is first assigned or replaced.</description>
+    <description>Create a lease task when a property becomes occupied or receives a new tenant while occupied.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>TenantDetails</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Tenant__c}), "Please assign a tenant before preparing the agreement.", "Tenant: " &amp; {!$Record.Tenant__r.Name})</expression>
+    </formulas>
     <interviewLabel>Create Lease Task on Tenant Assignment {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Lease Task on Tenant Assignment</label>
     <processMetadataValues>
@@ -52,7 +57,7 @@
         <locationX>176</locationX>
         <locationY>323</locationY>
         <connector>
-            <targetReference>Email_Property_Owner</targetReference>
+            <targetReference>Get_Property_Owner</targetReference>
         </connector>
         <inputAssignments>
             <field>Description</field>
@@ -92,6 +97,27 @@
         </inputAssignments>
         <object>Task</object>
     </recordCreates>
+    <recordLookups>
+        <name>Get_Property_Owner</name>
+        <label>Get Property Owner</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Email_Property_Owner</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
@@ -99,8 +125,12 @@
             <targetReference>Create_Lease_Task</targetReference>
         </connector>
         <filterFormula>AND(
-    NOT(ISBLANK({!$Record.Tenant__c})),
-    OR(ISNEW(), ISCHANGED({!$Record.Tenant__c}))
+    ISPICKVAL({!$Record.Status__c}, "Occupied"),
+    OR(
+        ISNEW(),
+        ISCHANGED({!$Record.Status__c}),
+        AND(ISCHANGED({!$Record.Tenant__c}), NOT(ISBLANK({!$Record.Tenant__c})))
+    )
 )</filterFormula>
         <object>Property__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
@@ -115,9 +145,10 @@
     <textTemplates>
         <name>OwnerMessage</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>Hello {!$Record.Owner:User.FirstName},
+        <text>Hello {!Get_Property_Owner.FirstName},
 
-You have a new task to generate a lease agreement for {!$Record.Tenant__r.Name} at {!$Record.Name}.
+{!$Record.Name} is occupied. You have a new task to generate its lease agreement.
+{!TenantDetails}
 
 Please prepare the agreement, share it with the tenant and mark the task complete.
 

@@ -5,7 +5,7 @@ Salesforce DX project for managing properties, tenants, leases, vendors and main
 ## Features
 
 - Property Management lists 25 properties per page with server-side rent, status, furnishing and distance filters. Creation requires one to five JPG or PNG images totaling up to 1 MB. Geoapify supplies location coordinates.
-- Assigning or replacing a tenant creates a lease preparation task and emails the property owner.
+- Creating an occupied property, changing its status to Occupied, or assigning a new tenant while occupied creates a lease task and requests an owner email.
 - Lease records support PDF downloads and email attachments through jsPDF. Daily Flows check for expirations one calendar month and one day ahead.
 - Maintenance requests route to vendors with the lowest active workload. Vendor and maintenance history tracking records changes.
 
