@@ -1,3 +1,5 @@
+> Historical design notes from the initial data model. See the project README for the implemented scope.
+
 # Architecture and design decisions
 
 ## Business requirements and delivery boundaries

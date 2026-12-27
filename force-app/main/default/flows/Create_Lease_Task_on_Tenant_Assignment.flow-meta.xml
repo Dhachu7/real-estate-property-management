@@ -1,15 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
+    <actionCalls>
+        <name>Email_Property_Owner</name>
+        <label>Send Email to Property Owner</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Owner:User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>OwnerSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>OwnerMessage</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
     <description>Notify the property owner when a tenant is first assigned or replaced.</description>
+    <environments>Default</environments>
     <interviewLabel>Create Lease Task on Tenant Assignment {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Create Lease Task on Tenant Assignment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
         <name>Create_Lease_Task</name>
         <label>Create Lease Task</label>
         <locationX>176</locationX>
-        <locationY>300</locationY>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Email_Property_Owner</targetReference>
+        </connector>
         <inputAssignments>
             <field>Description</field>
             <value>
@@ -63,4 +107,20 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <textTemplates>
+        <name>OwnerSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>New task: Generate Lease Agreement for {!$Record.Name}</text>
+    </textTemplates>
+    <textTemplates>
+        <name>OwnerMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hello {!$Record.Owner:User.FirstName},
+
+You have a new task to generate a lease agreement for {!$Record.Tenant__r.Name} at {!$Record.Name}.
+
+Please prepare the agreement, share it with the tenant and mark the task complete.
+
+Real Estate Management</text>
+    </textTemplates>
 </Flow>
